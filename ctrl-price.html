@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CTRL+ 場地租借 | 台中北屯皮拉提斯共享空間</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Serif+TC:wght@300;400&family=Noto+Sans+TC:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sage:      #A8B8A0;
+    --sage-light:#D6E2D0;
+    --sage-dark: #6E8B65;
+    --cream:     #F7F5F1;
+    --stone:     #E8E4DE;
+    --ink:       #2C2C2A;
+    --mist:      #9A9890;
+    --white:     #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(247,245,241,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--stone);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 400; letter-spacing: .15em;
+    color: var(--ink);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .nav-logo span { color: var(--sage-dark); font-size: 1.4rem; }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--mist); text-decoration: none; transition: color .25s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 100%, var(--sage-light) 0%, transparent 70%),
+      var(--cream);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
+    width: 2px; height: 160px;
+    background: linear-gradient(to bottom, transparent, var(--sage));
+  }
+  .hero-eyebrow {
+    font-size: .72rem; letter-spacing: .25em; text-transform: uppercase;
+    color: var(--sage-dark); margin-bottom: 24px;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 8vw, 6rem);
+    font-weight: 300; letter-spacing: .08em; line-height: 1.1;
+    color: var(--ink); margin-bottom: 8px;
+  }
+  .hero-title sup {
+    font-size: 65%; vertical-align: super; color: var(--sage-dark);
+  }
+  .hero-sub {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1rem; color: var(--mist); letter-spacing: .12em;
+    margin-bottom: 48px;
+  }
+  .hero-addr {
+    font-size: .72rem; letter-spacing: .1em; color: var(--mist);
+    border: 1px solid var(--stone); border-radius: 40px;
+    padding: 8px 24px; display: inline-block;
+  }
+  .hero-figure {
+    position: absolute; right: 6vw; bottom: 0;
+    opacity: .06; font-family: 'Cormorant Garamond', serif;
+    font-size: 28vw; font-weight: 300; line-height: 1;
+    color: var(--sage-dark); user-select: none; pointer-events: none;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 24px; }
+  .section-inner { max-width: 860px; margin: 0 auto; }
+  .section-label {
+    font-size: .68rem; letter-spacing: .28em; text-transform: uppercase;
+    color: var(--sage-dark); margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 400;
+    letter-spacing: .06em; line-height: 1.2;
+    color: var(--ink); margin-bottom: 48px;
+  }
+  .divider {
+    width: 40px; height: 1px; background: var(--sage);
+    margin: 0 0 48px;
+  }
+
+  /* ── PRICE TABLE ── */
+  #pricing { background: var(--white); }
+  .price-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--stone);
+    border: 1px solid var(--stone);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .price-card {
+    background: var(--white);
+    padding: 40px 32px;
+    position: relative;
+  }
+  .price-card.highlight {
+    background: var(--ink);
+  }
+  .price-card.highlight .price-time,
+  .price-card.highlight .price-label,
+  .price-card.highlight .price-note {
+    color: var(--sage-light);
+  }
+  .price-card.highlight .price-amount { color: var(--white); }
+  .price-label {
+    font-size: .7rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--mist); margin-bottom: 12px;
+  }
+  .price-time {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1rem; color: var(--ink); margin-bottom: 24px;
+    line-height: 1.4;
+  }
+  .price-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.2rem; font-weight: 300; color: var(--ink);
+    line-height: 1;
+  }
+  .price-amount span { font-size: 1rem; margin-right: 2px; }
+  .price-unit {
+    font-size: .7rem; color: var(--mist); margin-top: 6px;
+    letter-spacing: .08em;
+  }
+  .price-note {
+    font-size: .72rem; color: var(--mist);
+    margin-top: 20px; line-height: 1.6;
+  }
+  .badge {
+    position: absolute; top: 16px; right: 16px;
+    background: var(--sage); color: white;
+    font-size: .6rem; letter-spacing: .15em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 20px;
+  }
+
+  /* ── STORED VALUE ── */
+  #stored-value { background: var(--cream); }
+  .sv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+  }
+  .sv-card {
+    border: 1px solid var(--stone);
+    border-radius: 12px;
+    padding: 36px 28px;
+    background: var(--white);
+    position: relative;
+    transition: box-shadow .25s, transform .25s;
+  }
+  .sv-card:hover {
+    box-shadow: 0 8px 32px rgba(0,0,0,.06);
+    transform: translateY(-3px);
+  }
+  .sv-card.featured {
+    border-color: var(--sage);
+    background: linear-gradient(145deg, var(--white), var(--sage-light));
+  }
+  .sv-tier {
+    font-size: .65rem; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--sage-dark); margin-bottom: 8px;
+  }
+  .sv-name {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.05rem; color: var(--ink); margin-bottom: 24px;
+  }
+  .sv-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem; font-weight: 300; color: var(--ink); line-height: 1;
+    margin-bottom: 4px;
+  }
+  .sv-amount span { font-size: 1rem; }
+  .sv-gift {
+    font-size: .75rem; color: var(--sage-dark);
+    margin-bottom: 4px;
+  }
+  .sv-total {
+    font-size: .75rem; color: var(--mist);
+    padding-top: 16px;
+    border-top: 1px solid var(--stone);
+    margin-top: 16px;
+  }
+  .sv-total strong { color: var(--ink); }
+  .sv-discount {
+    position: absolute; top: 16px; right: 16px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 400;
+    color: var(--sage-dark);
+  }
+  .sv-hours {
+    font-size: .68rem; color: var(--mist); margin-top: 4px;
+    letter-spacing: .05em;
+  }
+
+  /* ── MEMBERSHIP ── */
+  #membership { background: var(--white); }
+  .member-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-bottom: 60px;
+  }
+  .member-card {
+    border-radius: 10px;
+    padding: 28px 20px;
+    text-align: center;
+    border: 1px solid var(--stone);
+    background: var(--cream);
+    transition: background .25s;
+  }
+  .member-card:hover { background: var(--sage-light); }
+  .member-icon { font-size: 1.5rem; margin-bottom: 10px; }
+  .member-rank {
+    font-size: .6rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--sage-dark); margin-bottom: 4px;
+  }
+  .member-name {
+    font-family: 'Noto Serif TC', serif;
+    font-size: .95rem; color: var(--ink); margin-bottom: 12px;
+  }
+  .member-threshold {
+    font-size: .68rem; color: var(--mist); margin-bottom: 8px;
+  }
+  .member-discount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; color: var(--ink);
+  }
+
+  .perks-table { width: 100%; border-collapse: collapse; }
+  .perks-table th {
+    font-size: .65rem; letter-spacing: .15em; text-transform: uppercase;
+    color: var(--mist); font-weight: 400;
+    padding: 12px 16px; text-align: center;
+    border-bottom: 1px solid var(--stone);
+  }
+  .perks-table th:first-child { text-align: left; }
+  .perks-table td {
+    padding: 14px 16px; text-align: center;
+    font-size: .82rem; color: var(--ink);
+    border-bottom: 1px solid var(--stone);
+  }
+  .perks-table td:first-child { text-align: left; color: var(--mist); font-size: .78rem; }
+  .perks-table tr:last-child td { border-bottom: none; }
+  .check { color: var(--sage-dark); }
+  .cross { color: var(--stone); }
+
+  /* ── REFERRAL ── */
+  #referral { background: var(--cream); }
+  .ref-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .ref-card {
+    border: 1px solid var(--stone); border-radius: 12px;
+    padding: 36px 32px; background: var(--white);
+  }
+  .ref-card-label {
+    font-size: .65rem; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--sage-dark); margin-bottom: 12px;
+  }
+  .ref-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; color: var(--ink); margin-bottom: 16px;
+  }
+  .ref-card p { font-size: .82rem; color: var(--mist); line-height: 1.8; }
+  .ref-card strong { color: var(--ink); }
+
+  /* ── RULES ── */
+  #rules { background: var(--white); }
+  .rules-list { list-style: none; }
+  .rules-list li {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--stone);
+    font-size: .85rem; color: var(--mist); line-height: 1.7;
+    display: flex; gap: 20px; align-items: baseline;
+  }
+  .rules-list li:last-child { border-bottom: none; }
+  .rules-list li .rule-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; color: var(--sage); flex-shrink: 0; width: 32px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: var(--sage-light);
+    padding: 60px 48px; text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; letter-spacing: .2em; margin-bottom: 12px;
+  }
+  .footer-logo sup { font-size: 50%; color: var(--sage); }
+  footer p { font-size: .75rem; color: var(--mist); line-height: 2; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 680px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .price-grid { grid-template-columns: 1fr; }
+    .ref-cards { grid-template-columns: 1fr; }
+    .member-grid { grid-template-columns: repeat(3,1fr); }
+    .perks-table { font-size: .72rem; }
+    footer { padding: 40px 20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">CTRL<sup>+</sup> <span style="font-family:'Noto Sans TC',sans-serif;font-size:.75rem;letter-spacing:.08em;color:var(--mist);font-weight:300;">穩控加皮拉提斯共享空間</span></div>
+  <ul class="nav-links">
+    <li><a href="#pricing">場地費率</a></li>
+    <li><a href="#stored-value">儲值方案</a></li>
+    <li><a href="#referral">推薦獎勵</a></li>
+    <li><a href="#rules">注意事項</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">台中市北屯區 · 皮拉提斯共享空間</div>
+  <h1 class="hero-title">CTRL<sup>+</sup></h1>
+  <p class="hero-sub">專業場地租借 · 自由教練首選</p>
+  <p class="hero-addr">406 臺中市北屯區山西路二段 222 號 4F</p>
+  <div class="hero-figure">+</div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-inner">
+    <p class="section-label">場地費率</p>
+    <h2 class="section-title">場地租借價目表</h2>
+    <div class="divider"></div>
+    <div class="price-grid">
+
+      <div class="price-card">
+        <p class="price-label">非熱門時段</p>
+        <p class="price-time">週一至週日<br>06:00 – 17:00</p>
+        <div class="price-amount"><span>$</span>350</div>
+        <p class="price-unit">床 / 小時</p>
+        <p class="price-note">白天離峰時段，適合安排早課或上午私人課程</p>
+        <p class="price-note" style="margin-top:8px;border-top:1px solid var(--stone);padding-top:8px;">租借時間<strong style="color:var(--ink);">無限制</strong>，彈性自由安排</p>
+      </div>
+
+      <div class="price-card highlight">
+        <div class="badge">熱門</div>
+        <p class="price-label">熱門時段</p>
+        <p class="price-time">週一至週日<br>18:00 – 22:00</p>
+        <div class="price-amount"><span>$</span>450</div>
+        <p class="price-unit">床 / 小時</p>
+        <p class="price-note">晚間黃金時段，下班族課程需求集中</p>
+        <p class="price-note" style="margin-top:8px;border-top:1px solid var(--sage);padding-top:8px;">租借時間須以<strong style="color:var(--white);">整點</strong>為單位起租</p>
+      </div>
+
+      <div class="price-card">
+        <p class="price-label">儲值金方案</p>
+        <p class="price-time">任何時段<br>皆適用</p>
+        <div class="price-amount"><span>$</span>350</div>
+        <p class="price-unit">床 / 小時</p>
+        <p class="price-note">儲值後任意時段均以 $350 計費，附加贈送回饋金</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- STORED VALUE -->
+<section id="stored-value">
+  <div class="section-inner">
+    <p class="section-label">儲值方案</p>
+    <h2 class="section-title">預儲即享回饋</h2>
+    <div class="divider"></div>
+    <div class="sv-grid">
+
+      <div class="sv-card">
+        <p class="sv-tier">入門</p>
+        <p class="sv-name">🥉 輕體驗方案</p>
+        <div class="sv-amount"><span>$</span>3,000</div>
+        <p class="sv-gift" style="color:var(--mist);">無贈送</p>
+        <div class="sv-total">實際可用 <strong>$3,000</strong></div>
+        <p class="sv-hours">約可使用 8.5 堂</p>
+        <div class="sv-discount" style="color:var(--mist);font-size:.85rem;">原價</div>
+      </div>
+
+      <div class="sv-card featured">
+        <p class="sv-tier">常駐</p>
+        <p class="sv-name">🥈 常駐方案</p>
+        <div class="sv-amount"><span>$</span>5,000</div>
+        <p class="sv-gift">贈送 $300</p>
+        <div class="sv-total">實際可用 <strong>$5,300</strong></div>
+        <p class="sv-hours">約可使用 15 堂</p>
+        <div class="sv-discount">94折</div>
+      </div>
+
+      <div class="sv-card">
+        <p class="sv-tier">專業</p>
+        <p class="sv-name">🥇 專業方案</p>
+        <div class="sv-amount"><span>$</span>10,000</div>
+        <p class="sv-gift">贈送 $1,000</p>
+        <div class="sv-total">實際可用 <strong>$11,000</strong></div>
+        <p class="sv-hours">約可使用 31 堂</p>
+        <div class="sv-discount">9折</div>
+      </div>
+
+      <div class="sv-card">
+        <p class="sv-tier">頂級</p>
+        <p class="sv-name">💎 頂級方案</p>
+        <div class="sv-amount"><span>$</span>20,000</div>
+        <p class="sv-gift">贈送 $2,200</p>
+        <div class="sv-total">實際可用 <strong>$22,200</strong></div>
+        <p class="sv-hours">約可使用 63 堂</p>
+        <div class="sv-discount">89折</div>
+      </div>
+
+    </div>
+    <p style="margin-top:24px; font-size:.75rem; color:var(--mist); text-align:center; letter-spacing:.05em;">
+      儲值金有效期 90 天・不可轉讓・不可退款・時數以儲值金方案單床 $350/小時計算
+    </p>
+  </div>
+</section>
+
+
+<!-- REFERRAL -->
+<section id="referral">
+  <div class="section-inner">
+    <p class="section-label">推薦獎勵</p>
+    <h2 class="section-title">分享好空間，好友同享優惠</h2>
+    <div class="divider"></div>
+    <div class="ref-cards" style="grid-template-columns:1fr">
+      <div class="ref-card">
+        <p class="ref-card-label">推薦人獎勵</p>
+        <p class="ref-card-title">現有教練</p>
+        <p>成功推薦新教練完成首次儲值後，推薦人帳戶自動獲得<br><strong>儲值金額 5% 回饋</strong>，無上限累積，馬上抵用場租。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RULES -->
+<section id="rules">
+  <div class="section-inner">
+    <p class="section-label">注意事項</p>
+    <h2 class="section-title">使用規範</h2>
+    <div class="divider"></div>
+    <ul class="rules-list">
+      <li><span class="rule-num">1</span>儲值金有效期為儲值日起 <strong>90 天</strong>，到期後餘額自動失效。</li>
+      <li><span class="rule-num">2</span>儲值金綁定個人帳號，不得轉讓給第三方。</li>
+      <li><span class="rule-num">3</span>儲值完成後恕不退款，請評估需求後再行儲值。</li>
+      <li><span class="rule-num">4</span>推薦回饋將於被推薦人完成儲值後自動匯入帳戶。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">CTRL<sup>+</sup></div>
+  <p style="font-family:'Noto Serif TC',serif;font-size:.9rem;letter-spacing:.15em;color:var(--sage-light);margin-bottom:24px;">穩控加皮拉提斯共享空間</p>
+
+  <div style="display:flex;justify-content:center;gap:20px;margin-bottom:32px;flex-wrap:wrap;">
+    <a href="https://lin.ee/9lkRM4Y" target="_blank" rel="noopener"
+      style="display:flex;align-items:center;gap:8px;text-decoration:none;
+             border:1px solid rgba(168,184,160,0.4);border-radius:40px;
+             padding:10px 22px;color:var(--sage-light);font-size:.78rem;
+             letter-spacing:.1em;transition:background .2s;"
+      onmouseover="this.style.background='rgba(168,184,160,0.15)'"
+      onmouseout="this.style.background='transparent'">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5C21 16.75 16.75 21 11.5 21c-1.14 0-2.24-.18-3.27-.52L3 21l1.52-5.23A9.46 9.46 0 0 1 2 11.5C2 6.25 6.25 2 11.5 2S21 6.25 21 11.5z"/></svg>
+      LINE 官方帳號
+    </a>
+    <a href="https://www.instagram.com/ctrlplus2620/" target="_blank" rel="noopener"
+      style="display:flex;align-items:center;gap:8px;text-decoration:none;
+             border:1px solid rgba(168,184,160,0.4);border-radius:40px;
+             padding:10px 22px;color:var(--sage-light);font-size:.78rem;
+             letter-spacing:.1em;transition:background .2s;"
+      onmouseover="this.style.background='rgba(168,184,160,0.15)'"
+      onmouseout="this.style.background='transparent'">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      Instagram
+    </a>
+    <a href="https://maps.app.goo.gl/FYq7npbA7KeC8W5YA" target="_blank" rel="noopener"
+      style="display:flex;align-items:center;gap:8px;text-decoration:none;
+             border:1px solid rgba(168,184,160,0.4);border-radius:40px;
+             padding:10px 22px;color:var(--sage-light);font-size:.78rem;
+             letter-spacing:.1em;transition:background .2s;"
+      onmouseover="this.style.background='rgba(168,184,160,0.15)'"
+      onmouseout="this.style.background='transparent'">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+      Google Maps
+    </a>
+  </div>
+
+  <p>
+    皮拉提斯共享空間 · 自由教練場租<br>
+    406 臺中市北屯區山西路二段 222 號 4F<br><br>
+    © 2025 CTRL+ All rights reserved.
+  </p>
+</footer>
+
+</body>
+</html>
